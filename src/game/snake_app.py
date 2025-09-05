@@ -30,7 +30,7 @@ class SnakeApp:
 
         pygame.display.flip()
 
-    def __draw_square(self, pos: tuple[int, int], color: tuple[int, int, int]):
+    def draw_square(self, pos: tuple[int, int], color: tuple[int, int, int]):
         ax, ay = pos
         pygame.draw.rect(
             self.screen, color, (ax * CELL_SIZE, ay * CELL_SIZE, CELL_SIZE, CELL_SIZE)
@@ -40,14 +40,14 @@ class SnakeApp:
         self.screen.fill(COLORS.BACKGROUND)
 
     def draw_apple(self, apple):
-        self.__draw_square(apple, COLORS.APPLE)
+        self.draw_square(apple, COLORS.APPLE)
 
     def draw_poisoned(self, poisoned):
-        self.__draw_square(poisoned, COLORS.POISON)
+        self.draw_square(poisoned, COLORS.POISON)
 
     def draw_snake(self, snake: list[tuple[int, int]]):
         for pos in snake:
-            self.__draw_square(pos, COLORS.SNAKE)
+            self.draw_square(pos, COLORS.SNAKE)
 
     def handle_events(self):
         for event in pygame.event.get():
@@ -69,7 +69,6 @@ class SnakeApp:
         while self.running:
             self.handle_events()
 
-            # Mueve la serpiente solo si ha pasado MOVE_DELAY ms
             now = pygame.time.get_ticks()
             if now - self.last_move_time >= MOVE_DELAY:
                 game_over = self.game.step()
@@ -84,8 +83,3 @@ class SnakeApp:
 
         pygame.quit()
         sys.exit()
-
-
-if __name__ == "__main__":
-    app = SnakeApp()
-    app.run()
